@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('akeel_theme');
+          var isDark = false;
+          if (saved === 'dark') {
+            isDark = true;
+          } else if (saved === 'light') {
+            isDark = false;
+          } else {
+            isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          }
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+            root.style.backgroundColor = '#0d130c';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+            root.style.backgroundColor = '#f3f6f2';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function() {
+        const origError = console.error;
+        const origWarn = console.warn;
+        console.error = function(...args) {
+          if (typeof args[0] === 'string' && (args[0].includes('[vite]') || args[0].includes('vite-plugin-pwa') || args[0].includes('cssRules'))) {
+            return;
+          }
+          origError.apply(console, args);
+        };
+        console.warn = function(...args) {
+          if (typeof args[0] === 'string' && (args[0].includes('[vite]') || args[0].includes('vite-plugin-pwa') || args[0].includes('cssRules'))) {
+            return;
+          }
+          origWarn.apply(console, args);
+        };
+      })();
+    </script>
+    <script>
+      (function() {
+        window.__deferredPWAInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+          e.preventDefault();
+          window.__deferredPWAInstallPrompt = e;
+        });
+        window.addEventListener('appinstalled', function() {
+          window.__deferredPWAInstallPrompt = null;
+        });
+      })();
+    </script>
+    <script>
+      (function() {
+        try {
+          var inIframe = false;
+          try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+          if (inIframe) return;
+          var ua = navigator.userAgent || '';
+          var isAndroid = /android/i.test(ua);
+          var isSocial = /\b(fban|fbav|instagram|whatsapp|telegram|snapchat|tiktok|bytedancewebview|musical_ly|twitter|line\/|micromessenger|gsa\/|pinterest|linkedinapp|discord)\b/i.test(ua);
+          var isApkUA = /\b(akeelapk|akeelapp|akeel-android|hudlamic)\b/i.test(ua) || (isAndroid && !isSocial && (/;\s*wv\)/i.test(ua) || (/\bversion\/\d+\.\d+/i.test(ua) && /\bchrome\/\d+/i.test(ua))));
+          var isApkBridge = Boolean(window.__IS_AKEEL_APK__ === true || window.__AKEEL_NATIVE__ || window.AkeelAPK || window.AkeelNative || window.Capacitor || window.cordova || window.ReactNativeWebView || window.flutter_inappwebview || window.Android || window.AndroidBridge || window.Median || window.gonative);
+          var isStandalone = (navigator.standalone === true) || (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches));
+          var env = (isApkUA || isApkBridge) ? 'apk' : (isStandalone ? 'pwa' : 'web');
+          var root = document.documentElement;
+          root.dataset.env = env;
+          if (env === 'apk') {
+            var screenH = (window.screen && window.screen.height) || 0;
+            var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+            if (screenH > 0 && viewH >= screenH - 28) {
+              root.dataset.edgeToEdge = 'true';
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Akeel – حاسبة السعرات الحرارية والماكروز الذكية</title>
+    <meta
+      name="description"
+      content="احسب سعرات وجباتك والماكروز بدقة عبر تصوير الطعام أو مسح الباركود أو الوصف النصي، وتابع أهدافك اليومية بذكاء مع تطبيق Akeel."
+    />
+    <!-- Internal SEO, GEO & AEO Metadata (invisible to users, read by search engines & AI answer engines) -->
+    <meta name="application-name" content="Akeel" />
+    <meta name="author" content="Hudlamic Studio" />
+    <meta name="creator" content="Hudlamic Studio" />
+    <meta name="publisher" content="Hudlamic Studio" />
+    <meta name="copyright" content="Hudlamic Studio" />
+    <meta name="category" content="Health & Nutrition, Calorie Tracker, Macro Calculator, Productivity" />
+    <meta name="classification" content="HealthApplication" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="keywords"
+      content="Akeel, أكيل, Hudlamic Studio, حاسبة السعرات الحرارية, حساب السعرات والماكروز, تتبع البروتين والكربوهيدرات والدهون, تصوير الطعام لحساب السعرات, ماسح باركود الطعام, تسجيل الوجبات بالصوت, شعلاتي, نظام التجميد, تطبيق تغذية عربي, نسخ احتياطي مشفر, تطبيق ويب تقدمي PWA, calorie calculator, macro tracker, barcode food scanner, voice meal logger, privacy-first nutrition app, offline calorie counter, شعلاتی, کالری شمار, ژمێریاری کالۆری"
+    />
+    <meta name="subject" content="Akeel by Hudlamic Studio – Smart Calorie, Macro, Goal & Streak Tracker" />
+    <meta name="abstract" content="Akeel (أكيل) is a free, local-first, multilingual PWA owned and developed by Hudlamic Studio for estimating meal calories and macros via multi-angle photos, barcode scanning, text, and voice, tracking daily goals, weekly/monthly analytics, encrypted .akeel backups, and Shualati habit streaks." />
+    <link rel="canonical" href="/" />
+    <!-- Machine-Readable Discovery Endpoints for GEO & AEO -->
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Summary (GEO)" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full Documentation (GEO/AEO)" href="/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="AI Context Entity Manifest" href="/ai-context.json" />
+    <!-- OpenGraph Social Share Card (WhatsApp, Telegram, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Akeel · Hudlamic Studio" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta property="og:locale:alternate" content="ckb_IQ" />
+    <meta property="og:locale:alternate" content="tk_TM" />
+    <meta property="og:url" content="/" />
+    <meta property="og:title" content="Akeel – حاسبة السعرات الحرارية والماكروز الذكية" />
+    <meta
+      property="og:description"
+      content="احسب سعرات وجباتك والماكروز بدقة عبر تصوير الطعام أو مسح الباركود أو الوصف النصي، وتابع أهدافك اليومية بذكاء مع تطبيق Akeel."
+    />
+    <meta property="og:image" content="/og-image.jpg?v=2" />
+    <meta property="og:image:secure_url" content="/og-image.jpg?v=2" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Akeel – حاسبة السعرات الحرارية والماكروز الذكية من Hudlamic Studio" />
+    <!-- Twitter / X Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Akeel – حاسبة السعرات الحرارية والماكروز الذكية" />
+    <meta
+      name="twitter:description"
+      content="احسب سعرات وجباتك والماكروز بدقة عبر تصوير الطعام أو مسح الباركود أو الوصف النصي، وتابع أهدافك اليومية بذكاء مع تطبيق Akeel."
+    />
+    <meta name="twitter:image" content="/og-image.jpg?v=2" />
+    <meta name="twitter:label1" content="Studio" />
+    <meta name="twitter:data1" content="Hudlamic Studio" />
+    <meta name="twitter:label2" content="Pricing" />
+    <meta name="twitter:data2" content="Free (Local-First PWA)" />
+    <!-- Schema.org Structured Data Graph (SEO + GEO + AEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "/#organization",
+            "name": "Hudlamic Studio",
+            "alternateName": ["Hudlamic", "استوديو Hudlamic"],
+            "url": "/",
+            "logo": "/pwa-512x512.png",
+            "description": "Hudlamic Studio is the owner, creator, and developer of Akeel (أكيل). Its mission is to build practical, fast, multilingual, and privacy-first digital applications that help people improve daily nutrition and build lasting healthy habits with local-first data ownership.",
+            "knowsAbout": [
+              "Nutrition Tracking",
+              "Calorie & Macronutrient Estimation",
+              "Privacy-First Local Storage Applications",
+              "Progressive Web Applications (PWA)",
+              "Multilingual RTL and LTR User Interfaces",
+              "Habit Streak Design"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "/#website",
+            "name": "Akeel",
+            "alternateName": ["أكيل", "تطبيق أكيل", "Akeel by Hudlamic Studio"],
+            "url": "/",
+            "inLanguage": ["ar", "en", "fa", "ku", "tk"],
+            "publisher": { "@id": "/#organization" },
+            "description": "تطبيق Akeel (أكيل) التابع لـ Hudlamic Studio لحساب السعرات الحرارية والماكروز بدقة، تتبع الأهداف اليومية، عرض الرسوم البيانية الأسبوعية والشهرية، وحفظ البيانات محلياً بخصوصية تامة."
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "/#webapp",
+            "name": "Akeel",
+            "alternateName": ["أكيل", "Akeel – حاسبة السعرات الحرارية والماكروز الذكية"],
+            "url": "/",
+            "softwareVersion": "1.5.0",
+            "dateModified": "2026-12-24",
+            "releaseNotes": "Added full Arabic-script Turkmen (تورکمنچه, RTL) localization with extended letters, automatic PWA and Android APK runtime detection for Goals List and Shualati, improved backend error classification (503/504), and updated GEO/SEO/AEO documentation.",
+            "applicationCategory": "HealthApplication",
+            "applicationSubCategory": "Nutrition, Calorie Counter & Macronutrient Tracker",
+            "operatingSystem": "All (Web, Android, iOS, Desktop PWA)",
+            "browserRequirements": "Requires a modern browser with JavaScript and IndexedDB support.",
+            "permissions": "Camera access (optional, for meal photos and barcode scanning); microphone access (optional, for voice meal dictation).",
+            "inLanguage": ["ar", "en", "fa", "ku", "tk"],
+            "isAccessibleForFree": true,
+            "creator": { "@id": "/#organization" },
+            "author": { "@id": "/#organization" },
+            "publisher": { "@id": "/#organization" },
+            "provider": { "@id": "/#organization" },
+            "image": "/og-image.jpg?v=2",
+            "screenshot": "/og-image.jpg?v=2",
+            "description": "احسب سعرات وجباتك والماكروز بدقة عبر تصوير الطعام أو مسح الباركود أو الوصف النصي، وتابع أهدافك اليومية بذكاء مع تطبيق Akeel التابع لـ Hudlamic Studio.",
+            "abstract": "Akeel (أكيل) is a free, privacy-first multilingual PWA by Hudlamic Studio that calculates meal calories and macronutrients (protein, carbs, fat) via multi-angle photos (up to 5), EAN/UPC barcode scanning, voice-to-text dictation (including Arabic dialects), or text descriptions. It includes daily goals with Midnight Goal Audit, Shualati habit streaks with Ice Cube freeze protection, Saved Meals, 7-day and 30-day charts with PNG export, full history editing, offline IndexedDB storage, and AES-256-GCM encrypted .akeel backups.",
+            "disambiguatingDescription": "Official nutrition and calorie-tracking progressive web application owned and developed by Hudlamic Studio, supporting Arabic (RTL), English (LTR), Persian (RTL), Sorani Kurdish (RTL), and Arabic-script Turkmen (تورکمنچه, RTL) with local-first device storage.",
+            "featureList": [
+              "Multi-angle food photo calorie & macro analysis (up to 5 images per meal)",
+              "Detailed text description nutrition calculation with itemized dish breakdowns",
+              "Voice-to-text meal logging supporting Arabic dialects, English, Persian, Kurdish, and Turkmen",
+              "Packaged food barcode scanner (EAN/UPC) backed by Open Food Facts nutrition database",
+              "Daily meal breakdown across Breakfast, Lunch, Dinner, and Snacks",
+              "Custom daily goals for calories, protein, carbs, and fat",
+              "Automatic Midnight Goal Audit reviewing yesterday's achievements on first daily visit",
+              "Shualati (شعلاتي) 7-day weekly habit streak system with 3 flame states (Logs, Flame, Ash)",
+              "Ice Cube freeze protection earned on first completed day to shield missed ash days",
+              "Saved Meals library for one-tap logging and re-estimation",
+              "Weekly (7-day) and Monthly (30-day) interactive calorie charts with PNG export",
+              "Complete history archive with past-date meal editing and deletion",
+              "Automatic unsaved meal draft preservation",
+              "Local-first privacy architecture using IndexedDB and LocalStorage (no forced sign-up)",
+              "AES-256-GCM encrypted backup export and restore (.akeel files via Web Crypto API)",
+              "Installable offline-capable Progressive Web App (PWA) with automatic Android APK detection and daily summary widget support",
+              "5 languages with automatic device detection (Arabic, English, Persian, Sorani Kurdish, Arabic-script Turkmen / تورکمنچه)",
+              "System, Light, and Dark visual themes with flash-free startup"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "AboutPage",
+            "@id": "/#about",
+            "name": "حول تطبيق Akeel و Hudlamic Studio",
+            "url": "/",
+            "about": { "@id": "/#webapp" },
+            "publisher": { "@id": "/#organization" },
+            "dateModified": "2026-12-24",
+            "inLanguage": ["ar", "en", "fa", "ku", "tk"],
+            "description": "يتبع تطبيق Akeel (أكيل) لـ Hudlamic Studio. هدفه تمكين المستخدمين من متابعة سعراتهم الحرارية والماكروز وأهدافهم الغذائية اليومية بدقة وسهولة وخصوصية تامة عبر التخزين المحلي والنسخ الاحتياطي المشفر."
+          },
+          {
+            "@type": "HowTo",
+            "@id": "/#howto-log-meal",
+            "name": "كيفية حساب السعرات الحرارية والماكروز لوجبتك باستخدام Akeel",
+            "description": "خطوات تسجيل وجبة وحساب السعرات والبروتين والكربوهيدرات والدهون داخل تطبيق Akeel التابع لـ Hudlamic Studio.",
+            "inLanguage": "ar",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "ابدأ حساباً جديداً",
+                "text": "اضغط على زر «احسب» في الشاشة الرئيسية لفتح صفحة إدخال تفاصيل الوجبة."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "أدخل الوجبة بالطريقة الأنسب لك",
+                "text": "يمكنك التقاط أو إضافة حتى 5 صور متعددة الزوايا للوجبة، أو مسح باركود المنتج المعلب، أو إملاء وصف الوجبة صوتياً، أو كتابة المكونات نصياً."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "راجع السعرات والماكروز وتفصيل الأصناف",
+                "text": "اطّلع على إجمالي السعرات الحرارية المقدّرة وتفصيل البروتين والكربوهيدرات والدهون وقائمة الأصناف المكتشفة مع إمكانية التعديل."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "احفظ الوجبة ضمن الفئة المناسبة",
+                "text": "اختر فئة الوجبة (الريوق، الغداء، العشاء، أو وجبات خفيفة) ليتم تحديث إجمالي اليوم والأهداف والرسوم البيانية وميزة «شعلاتي» تلقائياً."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "ما هو تطبيق Akeel (أكيل)؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "تطبيق Akeel (أكيل) هو تطبيق ويب تقدمي مجاني (PWA) تابع لـ Hudlamic Studio، مخصص لحساب السعرات الحرارية والماكروز (البروتين، الكربوهيدرات، الدهون) بدقة عبر تصوير الطعام أو مسح الباركود أو التسجيل الصوتي أو الوصف النصي، مع تتبع الأهداف اليومية، الرسوم البيانية الأسبوعية والشهرية، ونظام الاستمرارية «شعلاتي»."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "لأي جهة أو استوديو يتبع تطبيق Akeel؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يتبع تطبيق Akeel رسمياً لـ Hudlamic Studio، وهي الجهة المالكة والمطوّرة والناشرة للتطبيق، وتعمل على بناء أدوات رقمية عملية وسريعة ومتعددة اللغات تحترم خصوصية المستخدم."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ما هي وظيفة تطبيق Akeel وهدفه؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "وظيفة Akeel هي تسهيل حساب السعرات والماكروز اليومية وتنظيم الوجبات ومراقبة التقدم الغذائي دون تعقيد. وهدفه تمكين الأفراد من بناء وعي غذائي وعادات صحية مستدامة مع إبقاء بياناتهم محفوظة محلياً وبخصوصية كاملة على أجهزتهم."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ما طرق حساب السعرات الحرارية المتوفرة في Akeel؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يدعم Akeel أربع طرق متكاملة: تحليل حتى 5 صور متعددة الزوايا للوجبة، مسح باركود المنتجات الغذائية المعلبة (EAN/UPC) عبر قاعدة بيانات Open Food Facts، التسجيل الصوتي الداعم للهجات العربية واللغات الإنجليزية والفارسية والكردية والتركمانية، والوصف النصي الحر."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ما هي ميزة «شعلاتي» ونظام التجميد (مكعبات الثلج) في Akeel؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "«شعلاتي» هو نظام لتحفيز الاستمرارية على تحقيق الأهداف الغذائية عبر جدول أسبوعي وثلاث حالات للشعلة: حطبات (قبل أول إكمال)، شعلة (أيام متتابعة مكتملة)، ورماد (انقطاع السلسلة). يحصل المستخدم على مكعب تجميد تلقائياً عند أول يوم مكتمل، ويمكنه استخدامه لحماية يوم رماد فائت فقط من عودة العداد إلى صفر."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "أين تُحفظ بياناتي في Akeel وهل يوجد نسخ احتياطي مشفر؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "تُحفظ جميع البيانات محلياً على جهاز المستخدم باستخدام IndexedDB وLocalStorage دون اشتراط حساب سحابي. كما يوفر التطبيق تصدير واستعادة نسخ احتياطية مشفّرة بالكامل بصيغة .akeel باستخدام خوارزمية AES-256-GCM عبر Web Crypto API."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ما اللغات والمظاهر التي يدعمها تطبيق Akeel؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يدعم التطبيق 5 لغات مع كشف تلقائي للغة الجهاز: العربية (RTL)، الإنجليزية (LTR)، الفارسية (RTL)، الكردية السورانية (RTL)، والتركمانية بالأحرف العربية مع الحروف الإضافية (تورکمنچه، RTL). كما يدعم ثلاثة مظاهر: النظام (تلقائي)، النهاري، والليلي."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "هل تطبيق Akeel مجاني ويعمل دون إنترنت؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "نعم، تطبيق Akeel مجاني بالكامل وقابل للتثبيت كتطبيق PWA على Android وiOS والحواسيب مع دعم تصفح السجل والأهداف والوجبات المحفوظة دون اتصال بالإنترنت، بينما تتطلب عمليات التحليل الجديدة للصور والصوت ومسح الباركود اتصالاً بالإنترنت."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who develops Akeel and what is Hudlamic Studio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Akeel is owned, created, and developed by Hudlamic Studio. Hudlamic Studio focuses on crafting fast, practical, multilingual, privacy-first web applications that support healthier daily routines and give users full local ownership of their data."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the key features of Akeel calorie and macro tracker?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Key features include multi-angle food photo estimation (up to 5 photos), text and voice-to-text meal logging (Arabic dialects, English, Persian, Kurdish, Turkmen), EAN/UPC barcode scanning via Open Food Facts, daily macro goals with Midnight Goal Audit, Shualati habit streaks with Ice Cube freeze protection, Saved Meals, 7-day and 30-day charts with PNG export, full history editing, offline-capable PWA support, and AES-256-GCM encrypted .akeel backups."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "هل تعمل قائمة الأهداف وميزة «شعلاتي» في المتصفح أم في PWA وAPK؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يتعرف تطبيق Akeel تلقائياً في الخلفية عند تشغيله بصيغة PWA مثبّت أو تطبيق APK ليفتح قائمة الأهداف و«شعلاتي» تلقائياً وبسهولة، بينما تعمل بقية ميزات حساب السعرات وتتبع الوجبات والتقارير مباشرة في المتصفح أيضاً."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which script does Akeel use for Turkmen and how do Goals & Shualati unlock?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Akeel supports Turkmen written in the extended Perso-Arabic script (تورکمنچه, RTL using پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ) across all screens, 99 loading tips, and meal analysis responses. Goals List and Shualati streaks unlock automatically inside the installed PWA or Android APK via background runtime detection."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <meta name="theme-color" content="#0b1707" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Akeel" />
+    <!-- Small Logo & App Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      :root.dark {
+        color-scheme: dark;
+      }
+      html {
+        background-color: #f3f6f2;
+      }
+      html.dark {
+        background-color: #0d130c;
+      }
+      body {
+        font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #f3f6f2;
+        color: #1c1917;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html.dark body {
+        background-color: #0d130c;
+        color: #f3f6f2;
+      }
+    </style>
+  </head>
+  <body class="bg-[#f3f6f2] dark:bg-[#0d130c] text-stone-900 dark:text-white antialiased selection:bg-stone-800 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

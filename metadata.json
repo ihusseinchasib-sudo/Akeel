@@ -1,0 +1,10 @@
+{
+  "name": "Akeel",
+  "description": "احسب سعرات وجباتك والماكروز بدقة عبر تصوير الطعام أو مسح الباركود أو الوصف النصي، وتابع أهدافك اليومية بذكاء مع تطبيق Akeel.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

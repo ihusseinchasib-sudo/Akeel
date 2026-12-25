@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    direction: rtl;
+    text-align: right;
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Hide scrollbars everywhere to prevent left-side vertical stripes in RTL */
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0px;
+    height: 0px;
+    background: transparent;
+  }
+}
+
+:root {
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-left: env(safe-area-inset-left, 0px);
+  --app-safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Fallback for edge-to-edge Android APK WebViews that do not pass WindowInsets to CSS env(safe-area-inset-*) */
+html[data-env='apk'][data-edge-to-edge='true'] {
+  --app-safe-top: max(env(safe-area-inset-top, 0px), 38px);
+  --app-safe-bottom: max(env(safe-area-inset-bottom, 0px), 20px);
+}
+
+.safe-area-top {
+  padding-top: var(--app-safe-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: var(--app-safe-bottom);
+}
+
+.safe-area-pt {
+  padding-top: calc(var(--app-safe-top) + 0.75rem);
+}
+
+.safe-area-page-pt {
+  padding-top: calc(var(--app-safe-top) + 1rem);
+}
+
+.safe-area-page-pb {
+  padding-bottom: calc(var(--app-safe-bottom) + 2.5rem);
+}
+
+.safe-area-main-pb {
+  padding-bottom: calc(var(--app-safe-bottom) + 9rem);
+}
+
+.safe-area-nav-pb {
+  padding-bottom: calc(var(--app-safe-bottom) + 7rem);
+}
+
+.safe-area-modal-p {
+  padding-top: max(0.75rem, calc(var(--app-safe-top) + 0.75rem));
+  padding-bottom: max(0.75rem, calc(var(--app-safe-bottom) + 0.75rem));
+}
+
+@keyframes barcode-scan-sweep {
+  0%, 100% {
+    transform: translateY(14px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(156px);
+    opacity: 1;
+  }
+}
+
+.animate-barcode-sweep {
+  animation: barcode-scan-sweep 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.history-card-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 72px;
+}
+
+/* Prevent browser focus rings, white selection halos, and tap highlights on Recharts SVG charts */
+#chart-wrapper-canvas,
+#chart-wrapper-canvas *,
+.recharts-wrapper,
+.recharts-wrapper *,
+.recharts-surface,
+.recharts-surface * {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+}
+
+#chart-wrapper-canvas svg,
+#chart-wrapper-canvas svg *,
+.recharts-wrapper:focus,
+.recharts-wrapper:focus-visible,
+.recharts-surface:focus,
+.recharts-surface:focus-visible,
+.recharts-layer:focus,
+.recharts-layer:focus-visible,
+.recharts-curve:focus,
+.recharts-curve:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+@keyframes shualati-freeze-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 28px -8px rgba(56, 189, 248, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.55), 0 12px 34px -6px rgba(14, 165, 233, 0.36);
+  }
+}
+
+.streak-counter--protected {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  animation: shualati-freeze-pulse 2.6s ease-in-out infinite;
+}
+
+.streak-counter--protected .streak-icon {
+  box-shadow: 0 0 0 3px rgba(186, 230, 253, 0.55), 0 0 26px rgba(56, 189, 248, 0.42);
+}
+
+@keyframes shualati-extinguish-reignite {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: saturate(1);
+  }
+  38% {
+    opacity: 0.42;
+    transform: scale(0.86);
+    filter: grayscale(0.85) brightness(0.75);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: saturate(1);
+  }
+}
+
+.streak-icon--extinguish-reignite {
+  animation: shualati-extinguish-reignite 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+

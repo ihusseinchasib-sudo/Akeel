@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Akeel Widget - إجمالي سعرات اليوم</title>
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: transparent;
+        color: #f2f6eb;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        user-select: none;
+      }
+      .widget-card {
+        width: 100%;
+        max-width: 480px;
+        background: linear-gradient(135deg, #1f3114 0%, #13200c 55%, #0c1607 100%);
+        border: 1px solid #3c5428;
+        border-radius: 28px;
+        padding: 20px 22px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(190, 242, 100, 0.22);
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+      .widget-card:hover {
+        transform: scale(1.01);
+      }
+      .widget-card:active {
+        transform: scale(0.99);
+      }
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .title-group {
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+      }
+      .date-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #9eb587;
+      }
+      .main-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #f2f6eb;
+        margin-top: 4px;
+        letter-spacing: -0.3px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .live-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #c5ef56;
+        box-shadow: 0 0 10px #c5ef56;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(0.95); opacity: 0.8; }
+        50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 14px #c5ef56; }
+        100% { transform: scale(0.95); opacity: 0.8; }
+      }
+      .calorie-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .calorie-num {
+        font-size: 44px;
+        font-weight: 800;
+        color: #c7eb5d;
+        line-height: 1;
+        font-family: monospace, sans-serif;
+      }
+      .calorie-unit {
+        font-size: 13px;
+        font-weight: 600;
+        color: #9eb587;
+        margin-top: 4px;
+      }
+      .divider {
+        height: 1px;
+        background-color: #334822;
+        margin: 16px 0;
+      }
+      .macros-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .macro-box {
+        background-color: #182710;
+        border: 1px solid #354b23;
+        border-radius: 18px;
+        padding: 10px 6px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .macro-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #a8e84e;
+        margin-bottom: 4px;
+      }
+      .macro-val {
+        font-size: 18px;
+        font-weight: 700;
+        color: #f2f6eb;
+        font-family: monospace, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="akeel-widget" class="widget-card" onclick="openAkeelApp()" role="button" tabindex="0" title="اضغط لفتح تطبيق Akeel">
+      <div class="top-row">
+        <!-- Calorie Counter on the Left -->
+        <div class="calorie-group">
+          <span id="widget-calories" class="calorie-num">0</span>
+          <span class="calorie-unit">سعرة</span>
+        </div>
+
+        <!-- Date & Title on the Right -->
+        <div class="title-group">
+          <span id="widget-date" class="date-label">جاري التحميل...</span>
+          <span class="main-title"><span class="live-dot"></span>إجمالي سعرات اليوم</span>
+        </div>
+      </div>
+
+      <!-- Divider line -->
+      <div class="divider"></div>
+
+      <!-- Macros Grid (Right to Left: بروتين | كربوهيدرات | دهون) -->
+      <div class="macros-grid">
+        <div class="macro-box">
+          <span class="macro-label">بروتين</span>
+          <span id="widget-protein" class="macro-val">0g</span>
+        </div>
+        <div class="macro-box">
+          <span class="macro-label">كربوهيدرات</span>
+          <span id="widget-carbs" class="macro-val">0g</span>
+        </div>
+        <div class="macro-box">
+          <span class="macro-label">دهون</span>
+          <span id="widget-fat" class="macro-val">0g</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const ARABIC_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+      function getArabicDate(d) {
+        const date = d || new Date();
+        const dayName = ARABIC_DAYS[date.getDay()];
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        return `${dayName} ${year}/${month}/${day}`;
+      }
+
+      function getTodayDateString(d) {
+        const date = d || new Date();
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function updateUI(data) {
+        if (!data) return;
+        document.getElementById('widget-calories').textContent = Number(data.totalCalories || 0).toLocaleString('en-US');
+        document.getElementById('widget-date').textContent = data.formattedDateLabel || getArabicDate();
+        document.getElementById('widget-protein').textContent = `${Math.round(data.protein || 0)}g`;
+        document.getElementById('widget-carbs').textContent = `${Math.round(data.carbs || 0)}g`;
+        document.getElementById('widget-fat').textContent = `${Math.round(data.fat || 0)}g`;
+      }
+
+      function loadWidgetData() {
+        try {
+          const raw = localStorage.getItem('akeel_widget_today_data');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            updateUI(parsed);
+            return;
+          }
+
+          // Fallback: Read day record directly
+          const todayStr = getTodayDateString();
+          const dayRaw = localStorage.getItem('akeel_day_' + todayStr);
+          if (dayRaw) {
+            const dayRecord = JSON.parse(dayRaw);
+            let p = 0, c = 0, f = 0;
+            if (dayRecord.meals) {
+              const all = [
+                ...(dayRecord.meals.breakfast || []),
+                ...(dayRecord.meals.lunch || []),
+                ...(dayRecord.meals.dinner || []),
+                ...(dayRecord.meals.snack || [])
+              ];
+              for (const m of all) {
+                if (m.nutrients) {
+                  p += Number(m.nutrients.protein) || 0;
+                  c += Number(m.nutrients.carbs) || 0;
+                  f += Number(m.nutrients.fat) || 0;
+                }
+              }
+            }
+            updateUI({
+              formattedDateLabel: dayRecord.formattedDateLabel || getArabicDate(),
+              totalCalories: dayRecord.totalCalories || 0,
+              protein: p,
+              carbs: c,
+              fat: f
+            });
+            return;
+          }
+        } catch (e) {
+          console.warn('[Widget] Local data read error:', e);
+        }
+
+        // Default empty day
+        updateUI({
+          formattedDateLabel: getArabicDate(),
+          totalCalories: 0,
+          protein: 0,
+          carbs: 0,
+          fat: 0
+        });
+      }
+
+      // Initial load
+      loadWidgetData();
+
+      // Listen to storage events (triggers when other tab/window writes to localStorage)
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'akeel_widget_today_data' || (e.key && e.key.startsWith('akeel_day_'))) {
+          loadWidgetData();
+        }
+      });
+
+      // Listen to BroadcastChannel
+      if ('BroadcastChannel' in window) {
+        try {
+          const bc = new BroadcastChannel('akeel_widget_sync');
+          bc.onmessage = (event) => {
+            if (event.data) {
+              updateUI(event.data);
+            }
+          };
+        } catch (e) {}
+      }
+
+      // Periodic refresh to update date at midnight
+      setInterval(loadWidgetData, 30000);
+
+      // Open main app
+      function openAkeelApp() {
+        window.location.href = '/';
+      }
+    </script>
+  </body>
+</html>

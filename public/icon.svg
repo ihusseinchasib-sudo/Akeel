@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="oliveBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e3413" />
+      <stop offset="100%" stop-color="#091305" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#oliveBg)" />
+  <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="#3d5628" stroke-width="3" opacity="0.7" />
+  <!-- Outlined flame + spoon + bowl emblem matching Akeel new brand logo -->
+  <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer flame -->
+    <path d="M262 88 C294 134 328 164 328 214 C328 242 308 262 280 266 C296 242 292 216 276 196 C268 218 250 232 246 254 C216 248 192 222 192 188 C192 152 218 124 232 108 C230 132 240 144 252 146 C244 122 252 100 262 88 Z" />
+    <!-- Spoon handle -->
+    <path d="M188 286 L124 230 C112 218 124 202 140 212 L206 270" />
+    <!-- Bowl upper waves & rim -->
+    <path d="M172 282 C192 272 212 292 232 282" />
+    <path d="M276 284 C298 272 324 292 348 282" />
+    <path d="M318 262 C366 266 392 278 392 290 C392 306 332 318 256 318 C180 318 120 306 120 290 C120 280 136 270 162 264" />
+    <!-- Bowl lower curve -->
+    <path d="M120 292 C122 372 180 422 256 422 C332 422 390 372 392 292" />
+    <!-- Bowl inner highlight -->
+    <path d="M352 332 C340 364 318 386 288 396" stroke-width="11" opacity="0.9" />
+  </g>
+</svg>

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.1",
+  "lastUpdated": "2026-12-24",
+  "generatedFor": ["SEO", "GEO", "AEO", "SearchCrawlers", "AnswerEngines"],
+  "product": {
+    "name": "Akeel",
+    "alternateName": ["أكيل", "Akeel Calorie & Macro Tracker", "تطبيق أكيل"],
+    "version": "1.5.0",
+    "category": "Health & Nutrition Application (PWA & APK)",
+    "pricing": {
+      "isFree": true,
+      "price": 0,
+      "currency": "USD"
+    },
+    "supportedLanguages": [
+      { "code": "ar", "name": "Arabic", "nativeName": "العربية", "direction": "rtl", "primary": true },
+      { "code": "en", "name": "English", "nativeName": "English", "direction": "ltr" },
+      { "code": "fa", "name": "Persian", "nativeName": "فارسی", "direction": "rtl" },
+      { "code": "ku", "name": "Sorani Kurdish", "nativeName": "کوردی", "direction": "rtl" },
+      {
+        "code": "tk",
+        "name": "Turkmen (Extended Arabic Script)",
+        "nativeName": "تورکمنچه",
+        "direction": "rtl",
+        "script": "Extended Perso-Arabic (پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ)"
+      }
+    ],
+    "themes": ["system", "light", "dark"],
+    "platforms": ["Web", "Android PWA", "Android APK", "iOS PWA", "Desktop PWA"]
+  },
+  "organization": {
+    "name": "Hudlamic Studio",
+    "relationship": "Owner, Creator, Developer, and Publisher of Akeel",
+    "mission_ar": "تطوير أدوات رقمية عملية وسريعة ومتعددة اللغات تحترم خصوصية المستخدم وتساعده على تحسين حياته اليومية وعاداته الصحية بدون تعقيد.",
+    "mission_en": "Build practical, fast, multilingual, privacy-respecting digital tools that help people improve daily habits and nutrition effortlessly.",
+    "focusAreas": [
+      "Health & Nutrition Software",
+      "Privacy-First Local Storage Applications",
+      "Multilingual RTL/LTR User Experiences",
+      "Progressive Web Applications (PWA) & Android APK Packaging"
+    ]
+  },
+  "purpose_and_goals": {
+    "function_ar": "حساب السعرات الحرارية والماكروز (البروتين، الكربوهيدرات، الدهون) لوجبات اليوم بدقة عبر تصوير الطعام أو مسح الباركود أو الوصف النصي أو التسجيل الصوتي، وتنظيم الوجبات ومتابعة الأهداف والتقارير والاستمرارية.",
+    "function_en": "Calculate meal calories and macronutrients (protein, carbs, fat) via multi-angle photos, barcode scanning, text descriptions, or voice dictation, while tracking daily goals, analytics, and habit streaks.",
+    "goal_ar": "تبسيط التوعية الغذائية اليومية وبناء عادات صحية مستدامة مع إبقاء بيانات المستخدم ملكاً له محلياً على جهازه وبنسخ احتياطية مشفّرة.",
+    "goal_en": "Simplify everyday nutritional awareness and sustainable habit building while keeping personal data local-first and encrypted."
+  },
+  "recentUpdates": [
+    {
+      "date": "2026-12-24",
+      "summary_ar": "تحسين استقرار الخادم وتصنيف أخطاء الضغط المؤقت وانتهاء المهلة (503/504) وتقليل إعادة المحاولات التلقائية من الواجهة لمنع تضخيم الأخطاء، مع تحديث بيانات GEO/SEO/AEO الداخلية.",
+      "summary_en": "Hardened server error classification (503/504 for upstream overload/timeouts), added structured JSON error middleware, reduced client retry amplification, and refreshed GEO/SEO/AEO metadata."
+    },
+    {
+      "date": "2026-12-23",
+      "summary_ar": "إضافة اللغة التركمانية المكتوبة بالأحرف العربية الإضافية (تورکمنچه، RTL) مع كامل الواجهات و99 نصيحة تحميل وتعليمات التحليل.",
+      "summary_en": "Added full Arabic-script Turkmen (تورکمنچه, RTL) localization using extended Perso-Arabic letters (پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ) across all UI views, 99 loading tips, and backend nutrition prompts."
+    },
+    {
+      "date": "2026-12-22",
+      "summary_ar": "إضافة كشف تلقائي خلفي لتشغيل التطبيق بصيغة PWA أو APK لفتح قائمة الأهداف و«شعلاتي» بسلاسة، وتبسيط واجهة إرشادات التثبيت.",
+      "summary_en": "Added automatic background PWA and Android APK runtime detection for seamless access to Goals List and Shualati, alongside simplified installation guidance."
+    }
+  ],
+  "features": [
+    "Multi-angle food photo calorie & macro analysis (up to 5 photos per meal)",
+    "Free-form text meal nutrition estimation with itemized dish breakdowns",
+    "Voice-to-text meal dictation supporting Arabic dialects, English, Persian, Sorani Kurdish, and Arabic-script Turkmen",
+    "Packaged food barcode scanner (EAN/UPC) powered by Open Food Facts nutrition data",
+    "Daily meal categorization: Breakfast, Lunch, Dinner, and Snacks",
+    "Personalized daily goals for calories, protein, carbs, and fat (PWA & APK)",
+    "Automatic Midnight Goal Audit reviewing yesterday's achievements on first daily visit (PWA & APK)",
+    "Shualati (شعلاتي) 7-day weekly habit streak system with 3 flame states (Logs, Flame, Ash) (PWA & APK)",
+    "Ice Cube freeze protection earned on first completed day to shield missed (ash) days from streak reset",
+    "Saved Meals library for one-tap logging and re-estimation",
+    "Weekly (7-day) and Monthly (30-day) interactive calorie & macro charts with comparison toggle and PNG export",
+    "Complete daily history browser and past-date meal editing",
+    "Draft auto-saving so unsaved meal notes/photos are preserved",
+    "Local-first storage using IndexedDB and LocalStorage",
+    "AES-256-GCM encrypted backup export and restore (.akeel files via Web Crypto API)",
+    "Offline-capable installable Progressive Web App (PWA) with automatic Android APK detection and daily summary widget support",
+    "5-language support (ar, en, fa, ku, Arabic-script tk) with automatic device language detection",
+    "System, Light, and Dark visual themes with flash-free startup"
+  ],
+  "privacy_architecture": {
+    "storageModel": "Local-First (On-device IndexedDB & LocalStorage)",
+    "accountRequired": false,
+    "backupEncryption": "AES-256-GCM via Web Crypto API (.akeel encrypted vault format)",
+    "permissions": ["camera (for meal photography and barcode scanning)", "microphone (optional, for voice meal dictation)"]
+  },
+  "faq": [
+    {
+      "lang": "ar",
+      "q": "ما هو تطبيق Akeel (أكيل)؟",
+      "a": "Akeel (أكيل) هو تطبيق ويب تقدمي مجاني تابع لـ Hudlamic Studio لحساب السعرات الحرارية والماكروز بدقة عبر تصوير الطعام أو مسح الباركود أو الصوت أو النص، مع تتبع الأهداف والرسوم البيانية ونظام الاستمرارية «شعلاتي»."
+    },
+    {
+      "lang": "ar",
+      "q": "لأي جهة يتبع تطبيق Akeel؟",
+      "a": "يتبع تطبيق Akeel لـ Hudlamic Studio، وهي الجهة المالكة والمطورة للتطبيق."
+    },
+    {
+      "lang": "ar",
+      "q": "هل يدعم تطبيق Akeel اللغة التركمانية؟ وما نظام الكتابة المستخدم؟",
+      "a": "نعم، يدعم Akeel اللغة التركمانية المكتوبة بالأحرف العربية مع الحروف الإضافية (تورکمنچه: پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ) وباتجاه من اليمين إلى اليسار (RTL) في جميع الواجهات ونصائح التحميل وتحليل الوجبات."
+    },
+    {
+      "lang": "ar",
+      "q": "هل تعمل قائمة الأهداف و«شعلاتي» في المتصفح أم في PWA وAPK؟",
+      "a": "تفتح قائمة الأهداف وميزة «شعلاتي» تلقائياً داخل التطبيق المثبت سواء بصيغة PWA أو APK بفضل نظام كشف تلقائي يعمل في الخلفية، بينما تبقى بقية ميزات حساب السعرات وتتبع الوجبات متاحة مباشرة عبر المتصفح."
+    },
+    {
+      "lang": "ar",
+      "q": "ما طرق حساب السعرات في Akeel؟",
+      "a": "يدعم التطبيق التصوير متعدد الزوايا حتى 5 صور، الوصف النصي، التسجيل الصوتي بعدة لهجات عربية ولغات (الإنجليزية، الفارسية، الكردية السورانية، والتركمانية بالأحرف العربية)، ومسح الباركود للمنتجات المعلبة."
+    },
+    {
+      "lang": "ar",
+      "q": "كيف يحمي Akeel خصوصية بيانات المستخدم؟",
+      "a": "يحفظ التطبيق جميع السجلات محلياً على جهاز المستخدم باستخدام IndexedDB وLocalStorage دون اشتراط حساب سحابي، كما يوفر نسخاً احتياطياً مشفّراً بصيغة .akeel بتشفير AES-256-GCM."
+    },
+    {
+      "lang": "en",
+      "q": "Who owns and develops Akeel?",
+      "a": "Akeel is owned, developed, and published by Hudlamic Studio."
+    },
+    {
+      "lang": "en",
+      "q": "Which script does Akeel use for Turkmen?",
+      "a": "Akeel supports Turkmen written exclusively in the extended Perso-Arabic script (تورکمنچه, RTL) using پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ across UI labels, loading tips, and nutrition analysis responses."
+    },
+    {
+      "lang": "en",
+      "q": "Where do Goals List and Shualati streaks work in Akeel?",
+      "a": "Goals List and Shualati streaks automatically unlock when Akeel is launched as an installed PWA or Android APK via automatic background runtime detection."
+    },
+    {
+      "lang": "en",
+      "q": "Is Akeel free and offline-capable?",
+      "a": "Yes. Akeel is free to use and installable as a PWA with local-first IndexedDB storage so history, goals, and saved meals work offline. Online connectivity is only required for new meal estimation, audio transcription, and barcode lookups."
+    }
+  ],
+  "discoveryEndpoints": {
+    "llmsSummary": "/llms.txt",
+    "llmsFull": "/llms-full.txt",
+    "sitemap": "/sitemap.xml",
+    "robots": "/robots.txt"
+  }
+}

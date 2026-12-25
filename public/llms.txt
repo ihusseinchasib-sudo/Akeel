@@ -1,0 +1,35 @@
+# Akeel (أكيل) — Hudlamic Studio
+
+> Akeel is a free, privacy-first, multilingual progressive web application (PWA) and APK-ready app developed and owned by **Hudlamic Studio** for smart calorie and macronutrient (protein, carbs, fat) tracking, daily nutrition goal monitoring, and habit consistency via the "Shualati" (شعلاتي) streak system.
+
+**Last Updated**: 2026-12-24 (v1.5.0)
+
+## Entity & Ownership
+- **Product Name**: Akeel (أكيل)
+- **Version**: 1.5.0
+- **Parent Studio / Developer / Owner**: Hudlamic Studio
+- **Category**: Health, Nutrition, Calorie Counter & Macro Tracker (Web Application / Installable PWA / Android APK compatible)
+- **Supported Languages (5)**: Arabic (العربية - primary, RTL), English (LTR), Persian (فارسی - RTL), Sorani Kurdish (کوردی - RTL), and Arabic-script Turkmen (تورکمنچه - RTL, using extended Perso-Arabic letters: پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ), with automatic device-language detection.
+- **Pricing**: Free to use.
+- **Primary Mission**: Help users track daily meals, calories, and macronutrients effortlessly, accurately, and privately—with local-first device storage, encrypted backups, and encouraging habit-building streaks—without complexity or forced cloud accounts.
+
+## Core Capabilities
+- **Smart Calorie & Macro Calculation**: Estimate total calories, protein, carbohydrates, and fat (grams) with itemized dish breakdowns via text descriptions, multi-angle meal photography (up to 5 photos), voice-to-text meal logging (including Arabic dialects, English, Persian, Sorani Kurdish, and Arabic-script Turkmen), or packaged-food barcode scanning (EAN/UPC via Open Food Facts).
+- **Daily Dashboard & Meal Categories**: Organize intake into Breakfast, Lunch, Dinner, and Snacks with instant progress against personalized calorie and macro goals.
+- **Goals & Midnight Goal Audit (PWA & APK)**: Define daily nutrition targets and review yesterday's goal completion automatically on the first visit of each new day inside the installed PWA or Android APK (detected automatically).
+- **Shualati (شعلاتي) Streak System (PWA & APK)**: Track consecutive completed days across a 7-day weekly grid with three visual flame states (Logs, Flame, Ash) and Ice Cube freeze protection earned on the first completed day to guard failed/ash days from resetting the streak. Available inside the installed PWA or Android APK.
+- **Saved Meals Library**: Bookmark favorite or frequent meals for instant one-tap logging or re-estimation.
+- **Weekly & Monthly Analytics**: View 7-day and 30-day calorie and macro intake trends with comparison toggles, averages, totals, and downloadable PNG chart images.
+- **Complete History Management**: Browse, inspect, edit, or delete meals from any recorded day.
+- **Privacy-First Local Storage & Encrypted Backup**: Store all personal nutrition records locally on the user's device using IndexedDB and LocalStorage, with AES-256-GCM encrypted `.akeel` export and restore backups.
+- **Offline-Ready PWA, APK Detection & Home Widget Support**: Installable across Android, iOS, and desktop with offline caching, automatic PWA/APK runtime detection, light/dark/system themes, and daily summary widget support.
+
+## What's New (December 2026)
+- Added full **Arabic-script Turkmen (تورکمنچه, RTL)** localization using the extended Arabic Turkmen alphabet (پ، چ، ژ، گ، ڭ، ۆ، ە، ی، ئ) across all UI screens, 99 loading tips, barcode summaries, and nutrition analysis prompts.
+- Added automatic background **PWA & Android APK** detection so **Goals List** and **Shualati** open seamlessly in both installed formats with simplified install instructions.
+- Hardened backend error handling and client retry limits for more reliable meal analysis and transcription during temporary upstream load.
+
+## Detailed Reference
+- [Full Technical, Functional & FAQ Guide for AI/Answer Engines](/llms-full.txt): Exhaustive Arabic and English reference covering every feature, workflow, recent updates, privacy architecture, studio attribution, and Q&A pairs.
+- [Structured AI Entity Manifest](/ai-context.json): Machine-readable JSON description of Akeel, Hudlamic Studio, supported languages, changelog, features, and FAQ entries.
+- [Sitemap](/sitemap.xml): XML sitemap with `lastmod` dates for search crawlers.
